@@ -140,3 +140,12 @@ describe("CLI", () => {
     expect((await cli(["frobnicate"])).code).toBe(2);
   });
 });
+
+describe("adapter template", () => {
+  it("loads and passes Core cases as shipped", async () => {
+    const adapter = await resolveAdapter(join(ROOT, "examples/adapter-template/my-adapter.mjs"));
+    expect(adapter.name).toBe("my-harness");
+    const report = await runSuite(adapter, { only: ["TCV-01", "EXA-01", "CAN-04"] });
+    expect(report.cases.map((c) => c.status)).toEqual(["pass", "pass", "pass", "pass", "pass"]);
+  });
+});

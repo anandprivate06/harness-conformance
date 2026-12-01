@@ -25,6 +25,8 @@
     "cases",
     "schema",
     "spec",
+    "examples",
+    "docs",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
