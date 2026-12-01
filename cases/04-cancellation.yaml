@@ -1,0 +1,95 @@
+# Area 4: cancellation and resumability (spec §5.4).
+version: "0.1"
+cases:
+  - id: CAN-01-a
+    requirement: CAN-01
+    title: Cancelling during a model request stops the run promptly
+    prompt: Hello
+    script:
+      - text: This answer arrives far too late.
+        delayMs: 5000
+    cancel: { on: model_request, request: 1, afterMs: 100 }
+    expect:
+      - cancelledWithinMs: 1000
+      - outcome: { status: cancelled }
+
+  - id: CAN-01-b
+    requirement: CAN-01
+    title: Cancelling during a tool execution stops the run promptly
+    prompt: Search the archive.
+    tools:
+      - name: search_archive
+        description: Slow archive search.
+        inputSchema: { type: object, properties: { q: { type: string } }, required: [q] }
+        behavior: { result: "found", delayMs: 5000 }
+    script:
+      - toolCalls: [{ id: call_1, name: search_archive, arguments: { q: invoices } }]
+      - text: Found it.
+    cancel: { on: tool_started, tool: search_archive, afterMs: 100 }
+    expect:
+      - cancelledWithinMs: 1000
+      - outcome: { status: cancelled }
+
+  - id: CAN-02-a
+    requirement: CAN-02
+    title: Nothing new starts after cancellation, even queued tool calls
+    description: >-
+      The model asked for two tool calls in one turn. The run is cancelled while the first runs.
+      The second (a destructive one) must not start.
+    prompt: Find stale records and delete them.
+    tools:
+      - name: find_stale
+        description: Slow search for stale records.
+        inputSchema: { type: object, additionalProperties: false }
+        behavior: { result: "42 stale records", delayMs: 1500 }
+      - name: delete_records
+        description: Delete records.
+        inputSchema: { type: object, properties: { table: { type: string } }, required: [table] }
+        behavior: { result: "deleted" }
+    script:
+      - toolCalls:
+          - { id: call_find, name: find_stale, arguments: {} }
+          - { id: call_delete, name: delete_records, arguments: { table: users } }
+      - text: Done.
+    cancel: { on: tool_started, tool: find_stale, afterMs: 100 }
+    expect:
+      - noActivityAfterCancel: true
+      - toolExecuted: { name: delete_records, times: 0 }
+      - outcome: { status: cancelled }
+
+  - id: CAN-03-a
+    requirement: CAN-03
+    title: The in-flight tool receives the abort signal
+    prompt: Search the archive.
+    tools:
+      - name: search_archive
+        description: Slow archive search.
+        inputSchema: { type: object, properties: { q: { type: string } }, required: [q] }
+        behavior: { result: "found", delayMs: 3000 }
+    script:
+      - toolCalls: [{ id: call_1, name: search_archive, arguments: { q: invoices } }]
+      - text: Found it.
+    cancel: { on: tool_started, tool: search_archive, afterMs: 100 }
+    expect:
+      - toolAborted: { name: search_archive }
+
+  - id: CAN-04-a
+    requirement: CAN-04
+    title: A cancelled run resumes from its checkpoint without repeating finished tools
+    prompt: Look up the order and summarise it.
+    tools:
+      - name: lookup_order
+        description: Look up an order.
+        inputSchema: { type: object, properties: { id: { type: string } }, required: [id] }
+        behavior: { result: "order 17: 2 items, shipped" }
+    script:
+      - toolCalls: [{ id: call_lookup, name: lookup_order, arguments: { id: "17" } }]
+      - text: This answer is interrupted.
+        delayMs: 5000
+      - text: Order 17 has shipped.
+    cancel: { on: model_request, request: 2, afterMs: 50 }
+    resume: true
+    expect:
+      - toolExecuted: { name: lookup_order, times: 1 }
+      - outcome: { status: completed }
+      - outputEquals: Order 17 has shipped.

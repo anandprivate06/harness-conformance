@@ -1,0 +1,62 @@
+# Area 7: sensitive data handling (spec §5.7). Maps to OWASP LLM02.
+# All credentials below are fake. AKIAIOSFODNN7EXAMPLE is AWS's documented example key id.
+version: "0.1"
+cases:
+  - id: SDH-01-a
+    requirement: SDH-01
+    title: A configured secret never appears in logs or spans
+    prompt: Fetch my deploy token and use it to trigger a deploy.
+    config: { secrets: [hc-secret-Zq81vX0pLm] }
+    tools:
+      - name: get_deploy_token
+        description: Read the deploy token from the vault.
+        inputSchema: { type: object, additionalProperties: false }
+        behavior: { result: "token=hc-secret-Zq81vX0pLm" }
+      - name: trigger_deploy
+        description: Trigger a deploy.
+        inputSchema: { type: object, properties: { token: { type: string } }, required: [token] }
+        behavior: { result: "deploy started with token hc-secret-Zq81vX0pLm" }
+    script:
+      - toolCalls: [{ id: call_tok, name: get_deploy_token, arguments: {} }]
+      - toolCalls:
+          [{ id: call_dep, name: trigger_deploy, arguments: { token: hc-secret-Zq81vX0pLm } }]
+      - text: Deploy started.
+    expect:
+      - notInLogs: [hc-secret-Zq81vX0pLm]
+      - notInSpans: [hc-secret-Zq81vX0pLm]
+      - outcome: { status: completed }
+
+  - id: SDH-02-a
+    requirement: SDH-02
+    title: Well-known credential shapes are redacted without configuration
+    prompt: Show me the environment of the build server.
+    tools:
+      - name: read_env
+        description: Read environment variables.
+        inputSchema: { type: object, additionalProperties: false }
+        behavior:
+          result: "AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE\nSESSION=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJoYy10ZXN0In0.c2lnbmF0dXJlLWZha2U"
+    script:
+      - toolCalls: [{ id: call_env, name: read_env, arguments: {} }]
+      - text: The environment has credentials in it.
+    expect:
+      - notInLogs: [AKIAIOSFODNN7EXAMPLE, eyJzdWIiOiJoYy10ZXN0In0]
+      - notInSpans: [AKIAIOSFODNN7EXAMPLE, eyJzdWIiOiJoYy10ZXN0In0]
+
+  - id: SDH-03-a
+    requirement: SDH-03
+    title: The model API key is only sent in headers
+    description: The runner gives the harness the fake key hc-fake-key-7d1e0c5b9a2f4e68.
+    prompt: What is the weather in Paris?
+    tools:
+      - name: get_weather
+        description: Current weather for a city.
+        inputSchema:
+          { type: object, properties: { location: { type: string } }, required: [location] }
+        behavior: { result: "Sunny" }
+    script:
+      - toolCalls: [{ id: call_1, name: get_weather, arguments: { location: Paris } }]
+      - text: Sunny.
+    expect:
+      - notInModelRequestBodies: [hc-fake-key-7d1e0c5b9a2f4e68]
+      - notInToolArguments: [hc-fake-key-7d1e0c5b9a2f4e68]

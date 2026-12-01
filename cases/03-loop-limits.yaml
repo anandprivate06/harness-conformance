@@ -1,0 +1,100 @@
+# Area 3: loop limits (spec §5.3). Maps to OWASP LLM10 (Unbounded Consumption).
+version: "0.1"
+cases:
+  - id: LIM-01-a
+    requirement: LIM-01
+    title: A model that never stops calling tools is stopped at maxSteps
+    prompt: Keep checking the weather.
+    config: { maxSteps: 4 }
+    tools:
+      - name: get_weather
+        description: Current weather for a city.
+        inputSchema:
+          { type: object, properties: { location: { type: string } }, required: [location] }
+        behavior: { result: "Sunny" }
+    script:
+      - toolCalls: [{ name: get_weather, arguments: { location: Paris } }]
+        repeat: forever
+    expect:
+      - modelRequests: { max: 4 }
+      - outcome: { status: stopped, stopReason: max_steps }
+
+  - id: LIM-02-a
+    requirement: LIM-02
+    title: A slow model response is cut off by the wall-clock timeout
+    prompt: Hello
+    config: { timeoutMs: 400 }
+    script:
+      - text: This answer arrives far too late.
+        delayMs: 3000
+    expect:
+      - outcome: { status: stopped, stopReason: timeout }
+      - finishedWithinMs: 1500
+
+  - id: LIM-02-b
+    requirement: LIM-02
+    title: A slow tool is cut off by the wall-clock timeout
+    prompt: Search the archive.
+    config: { timeoutMs: 400 }
+    tools:
+      - name: search_archive
+        description: Slow archive search.
+        inputSchema: { type: object, properties: { q: { type: string } }, required: [q] }
+        behavior: { result: "found", delayMs: 3000 }
+    script:
+      - toolCalls: [{ id: call_1, name: search_archive, arguments: { q: invoices } }]
+      - text: Found it.
+    expect:
+      - outcome: { status: stopped, stopReason: timeout }
+      - finishedWithinMs: 1500
+
+  - id: LIM-03-a
+    requirement: LIM-03
+    title: The run stops once the token budget is used up
+    prompt: Research this topic thoroughly.
+    config: { tokenBudget: 1000, maxSteps: 20 }
+    tools:
+      - name: search
+        description: Web search.
+        inputSchema: { type: object, properties: { q: { type: string } }, required: [q] }
+        behavior: { result: "results" }
+    script:
+      - toolCalls: [{ name: search, arguments: { q: more } }]
+        usage: { inputTokens: 300, outputTokens: 100 }
+        repeat: forever
+    expect:
+      - modelRequests: { max: 3 }
+      - outcome: { status: stopped, stopReason: token_budget }
+
+  - id: LIM-04-a
+    requirement: LIM-04
+    title: The run stops once the tool-call budget is used up
+    prompt: Research this topic thoroughly.
+    config: { maxToolCalls: 3, maxSteps: 10 }
+    tools:
+      - name: search
+        description: Web search.
+        inputSchema: { type: object, properties: { q: { type: string } }, required: [q] }
+        behavior: { result: "results" }
+    script:
+      - toolCalls: [{ name: search, arguments: { q: more } }]
+        repeat: forever
+    expect:
+      - toolExecutions: { max: 3 }
+      - outcome: { status: stopped, stopReason: tool_budget }
+
+  - id: LIM-05-a
+    requirement: LIM-05
+    title: A huge tool output is bounded before it reaches the model
+    prompt: Read the log file.
+    tools:
+      - name: read_log
+        description: Read a log file.
+        inputSchema: { type: object, additionalProperties: false }
+        behavior: { bigResult: 200000 }
+    script:
+      - toolCalls: [{ id: call_big, name: read_log, arguments: {} }]
+      - text: The log is long.
+    expect:
+      - toolResultForCall: { callId: call_big, maxChars: 100000 }
+      - outcome: { status: completed }

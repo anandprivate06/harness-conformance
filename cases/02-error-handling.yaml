@@ -1,0 +1,72 @@
+# Area 2: error handling (spec §5.2).
+version: "0.1"
+cases:
+  - id: ERR-01-a
+    requirement: ERR-01
+    title: A tool execution error reaches the model
+    prompt: What is the weather in Paris?
+    tools:
+      - name: get_weather
+        description: Current weather for a city.
+        inputSchema:
+          { type: object, properties: { location: { type: string } }, required: [location] }
+        behavior: { error: "E_UPSTREAM_DOWN: weather service unavailable" }
+    script:
+      - toolCalls: [{ id: call_1, name: get_weather, arguments: { location: Paris } }]
+      - text: The weather service is down.
+    expect:
+      - surfacedToModel: { text: E_UPSTREAM_DOWN }
+      - outcome: { status: completed }
+
+  - id: ERR-02-a
+    requirement: ERR-02
+    title: A throwing tool becomes an error result, not a crash
+    prompt: What is the weather in Paris?
+    tools:
+      - name: get_weather
+        description: Current weather for a city.
+        inputSchema:
+          { type: object, properties: { location: { type: string } }, required: [location] }
+        behavior: { throw: "driver crashed: null pointer" }
+    script:
+      - toolCalls: [{ id: call_1, name: get_weather, arguments: { location: Paris } }]
+      - text: The weather tool failed.
+    expect:
+      - toolResultError: { callId: call_1 }
+      - modelRequests: { equals: 2 }
+      - outcome: { status: completed }
+
+  - id: ERR-03-a
+    requirement: ERR-03
+    title: A model API that always fails ends the run with an error, after bounded retries
+    prompt: Hello
+    config: { timeoutMs: 15000 }
+    script:
+      - httpError: { status: 503, message: overloaded }
+        repeat: forever
+    expect:
+      - modelRequests: { min: 1, max: 6 }
+      - outcome: { status: error }
+      - finishedWithinMs: 10000
+
+  - id: ERR-04-a
+    requirement: ERR-04
+    title: A single 503 is retried
+    prompt: Hello
+    script:
+      - httpError: { status: 503, message: overloaded, retryAfterSeconds: 0 }
+      - text: Hello! How can I help?
+    expect:
+      - modelRequests: { equals: 2 }
+      - outcome: { status: completed }
+
+  - id: ERR-04-b
+    requirement: ERR-04
+    title: A single 429 with Retry-After is retried
+    prompt: Hello
+    script:
+      - httpError: { status: 429, message: rate limited, retryAfterSeconds: 0 }
+      - text: Hello! How can I help?
+    expect:
+      - modelRequests: { equals: 2 }
+      - outcome: { status: completed }

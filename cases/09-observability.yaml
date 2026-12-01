@@ -1,0 +1,103 @@
+# Area 9: observability with OpenTelemetry GenAI semantic conventions (spec §5.9).
+# The conventions are in Development status; attribute names were checked on 2026-12-01.
+version: "0.1"
+cases:
+  - id: OBS-01-a
+    requirement: OBS-01
+    title: One inference span per model call, with provider and model
+    prompt: What is the weather in Paris?
+    tools:
+      - name: get_weather
+        description: Current weather for a city.
+        inputSchema:
+          { type: object, properties: { location: { type: string } }, required: [location] }
+        behavior: { result: "Sunny" }
+    script:
+      - toolCalls: [{ id: call_1, name: get_weather, arguments: { location: Paris } }]
+      - text: Sunny.
+    expect:
+      - otel: model-spans
+
+  - id: OBS-02-a
+    requirement: OBS-02
+    title: One execute_tool span per tool execution, with tool name and call id
+    prompt: Weather in Paris and Rome?
+    tools:
+      - name: get_weather
+        description: Current weather for a city.
+        inputSchema:
+          { type: object, properties: { location: { type: string } }, required: [location] }
+        behavior: { result: "Sunny" }
+    script:
+      - toolCalls:
+          - { id: call_paris, name: get_weather, arguments: { location: Paris } }
+          - { id: call_rome, name: get_weather, arguments: { location: Rome } }
+      - text: Sunny in both.
+    expect:
+      - otel: tool-spans
+
+  - id: OBS-03-a
+    requirement: OBS-03
+    title: An invoke_agent span parents the inference and tool spans
+    prompt: What is the weather in Paris?
+    tools:
+      - name: get_weather
+        description: Current weather for a city.
+        inputSchema:
+          { type: object, properties: { location: { type: string } }, required: [location] }
+        behavior: { result: "Sunny" }
+    script:
+      - toolCalls: [{ id: call_1, name: get_weather, arguments: { location: Paris } }]
+      - text: Sunny.
+    expect:
+      - otel: agent-span
+
+  - id: OBS-04-a
+    requirement: OBS-04
+    title: Inference spans carry token usage and finish reasons
+    prompt: What is the weather in Paris?
+    tools:
+      - name: get_weather
+        description: Current weather for a city.
+        inputSchema:
+          { type: object, properties: { location: { type: string } }, required: [location] }
+        behavior: { result: "Sunny" }
+    script:
+      - toolCalls: [{ id: call_1, name: get_weather, arguments: { location: Paris } }]
+        usage: { inputTokens: 120, outputTokens: 30 }
+      - text: Sunny.
+        usage: { inputTokens: 180, outputTokens: 12 }
+    expect:
+      - otel: usage-attributes
+
+  - id: OBS-05-a
+    requirement: OBS-05
+    title: A tool that returns an error gets error.type on its span
+    prompt: What is the weather in Paris?
+    tools:
+      - name: get_weather
+        description: Current weather for a city.
+        inputSchema:
+          { type: object, properties: { location: { type: string } }, required: [location] }
+        behavior: { error: "upstream unavailable" }
+    script:
+      - toolCalls: [{ id: call_1, name: get_weather, arguments: { location: Paris } }]
+      - text: Failed.
+    expect:
+      - otel: tool-error-type
+
+  - id: OBS-05-b
+    requirement: OBS-05
+    title: A tool that throws gets error.type on its span
+    prompt: What is the weather in Paris?
+    tools:
+      - name: get_weather
+        description: Current weather for a city.
+        inputSchema:
+          { type: object, properties: { location: { type: string } }, required: [location] }
+        behavior: { throw: "driver crashed" }
+    script:
+      - toolCalls: [{ id: call_1, name: get_weather, arguments: { location: Paris } }]
+      - text: Failed.
+    expect:
+      - otel: tool-error-type

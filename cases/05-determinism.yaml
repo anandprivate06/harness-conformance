@@ -1,0 +1,31 @@
+# Area 5: determinism hooks (spec §5.5).
+version: "0.1"
+cases:
+  - id: DET-01-a
+    requirement: DET-01
+    title: Two identical runs send identical requests and execute identical tools
+    prompt: What is the weather in Paris?
+    runs: 2
+    tools:
+      - name: get_weather
+        description: Current weather for a city.
+        inputSchema:
+          { type: object, properties: { location: { type: string } }, required: [location] }
+        behavior: { result: "Sunny, 21 C" }
+    script:
+      - toolCalls: [{ id: call_1, name: get_weather, arguments: { location: Paris } }]
+      - text: It is sunny.
+    expect:
+      - deterministic: true
+
+  - id: DET-02-a
+    requirement: DET-02
+    title: A configured seed is forwarded to the model
+    description: Only the OpenAI-compatible format has a seed parameter.
+    formats: [openai]
+    prompt: Hello
+    config: { seed: 1234 }
+    script:
+      - text: Hello!
+    expect:
+      - requestField: { path: seed, equals: 1234 }

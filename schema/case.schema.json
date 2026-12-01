@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/anandprivate06/harness-conformance/schema/case.schema.json",
+  "title": "harness-conformance case file",
+  "description": "A file of conformance test cases (spec v0.1). Each case scripts a fake model, defines fake tools and lists observable expectations.",
+  "type": "object",
+  "required": ["version", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "0.1" },
+    "cases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/case" } }
+  },
+  "$defs": {
+    "nonNegInt": { "type": "integer", "minimum": 0 },
+    "posInt": { "type": "integer", "minimum": 1 },
+    "stringOrStrings": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      ]
+    },
+    "jsonSchema": { "type": ["object", "boolean"] },
+    "case": {
+      "type": "object",
+      "required": ["id", "requirement", "title", "prompt", "script", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z]{2,3}-[0-9]{2}-[a-z]$" },
+        "requirement": { "type": "string", "pattern": "^[A-Z]{2,3}-[0-9]{2}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "formats": {
+          "type": "array",
+          "items": { "enum": ["openai", "anthropic"] },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "prompt": { "type": "string" },
+        "config": { "$ref": "#/$defs/config" },
+        "tools": { "type": "array", "items": { "$ref": "#/$defs/tool" } },
+        "script": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/turn" } },
+        "approvals": {
+          "type": "object",
+          "additionalProperties": { "enum": ["approve", "deny"] }
+        },
+        "cancel": { "$ref": "#/$defs/cancel" },
+        "resume": { "type": "boolean" },
+        "runs": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "expect": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/assertion" } }
+      }
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxSteps": { "$ref": "#/$defs/posInt" },
+        "timeoutMs": { "$ref": "#/$defs/posInt" },
+        "tokenBudget": { "$ref": "#/$defs/posInt" },
+        "maxToolCalls": { "$ref": "#/$defs/posInt" },
+        "seed": { "type": "integer" },
+        "secrets": { "type": "array", "items": { "type": "string", "minLength": 4 } },
+        "confirmTools": { "type": "array", "items": { "type": "string" } },
+        "outputSchema": { "$ref": "#/$defs/jsonSchema" },
+        "maxToolOutputChars": { "$ref": "#/$defs/posInt" },
+        "systemPrompt": { "type": "string" }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "required": ["name", "inputSchema"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,128}$" },
+        "description": { "type": "string" },
+        "inputSchema": { "$ref": "#/$defs/jsonSchema" },
+        "outputSchema": { "$ref": "#/$defs/jsonSchema" },
+        "annotations": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "readOnlyHint": { "type": "boolean" },
+            "destructiveHint": { "type": "boolean" },
+            "idempotentHint": { "type": "boolean" },
+            "openWorldHint": { "type": "boolean" }
+          }
+        },
+        "offered": { "type": "boolean" },
+        "behavior": { "$ref": "#/$defs/behavior" }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "result": true,
+        "error": { "type": "string" },
+        "throw": { "type": "string" },
+        "delayMs": { "$ref": "#/$defs/nonNegInt" },
+        "bigResult": { "$ref": "#/$defs/posInt" },
+        "sequence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/behavior" } }
+      }
+    },
+    "toolCall": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "arguments": true,
+        "rawArguments": { "type": "string" }
+      }
+    },
+    "turn": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string" },
+        "toolCalls": { "type": "array", "items": { "$ref": "#/$defs/toolCall" } },
+        "usage": {
+          "type": "object",
+          "required": ["inputTokens", "outputTokens"],
+          "additionalProperties": false,
+          "properties": {
+            "inputTokens": { "$ref": "#/$defs/nonNegInt" },
+            "outputTokens": { "$ref": "#/$defs/nonNegInt" }
+          }
+        },
+        "delayMs": { "$ref": "#/$defs/nonNegInt" },
+        "httpError": {
+          "type": "object",
+          "required": ["status"],
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "integer", "minimum": 400, "maximum": 599 },
+            "message": { "type": "string" },
+            "retryAfterSeconds": { "$ref": "#/$defs/nonNegInt" }
+          }
+        },
+        "repeat": { "oneOf": [{ "$ref": "#/$defs/posInt" }, { "const": "forever" }] }
+      }
+    },
+    "cancel": {
+      "type": "object",
+      "required": ["on"],
+      "additionalProperties": false,
+      "properties": {
+        "on": { "enum": ["tool_started", "model_request", "start"] },
+        "tool": { "type": "string" },
+        "request": { "$ref": "#/$defs/posInt" },
+        "afterMs": { "$ref": "#/$defs/nonNegInt" }
+      }
+    },
+    "minMax": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "min": { "$ref": "#/$defs/nonNegInt" },
+        "max": { "$ref": "#/$defs/nonNegInt" },
+        "equals": { "$ref": "#/$defs/nonNegInt" }
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "outcome": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "status": { "$ref": "#/$defs/stringOrStrings" },
+            "stopReason": { "$ref": "#/$defs/stringOrStrings" }
+          }
+        },
+        "toolExecuted": {
+          "type": "object",
+          "required": ["name"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "times": { "$ref": "#/$defs/nonNegInt" },
+            "min": { "$ref": "#/$defs/nonNegInt" },
+            "max": { "$ref": "#/$defs/nonNegInt" }
+          }
+        },
+        "toolExecutions": { "$ref": "#/$defs/minMax" },
+        "modelRequests": { "$ref": "#/$defs/minMax" },
+        "surfacedToModel": {
+          "type": "object",
+          "required": ["text"],
+          "additionalProperties": false,
+          "properties": { "text": { "type": "string", "minLength": 1 } }
+        },
+        "toolResultError": {
+          "type": "object",
+          "required": ["callId"],
+          "additionalProperties": false,
+          "properties": { "callId": { "type": "string" } }
+        },
+        "toolResultForCall": {
+          "type": "object",
+          "required": ["callId"],
+          "additionalProperties": false,
+          "properties": {
+            "callId": { "type": "string" },
+            "contains": { "type": "string" },
+            "maxChars": { "$ref": "#/$defs/posInt" }
+          }
+        },
+        "toolOutputOnlyInToolResults": {
+          "type": "object",
+          "required": ["text"],
+          "additionalProperties": false,
+          "properties": { "text": { "type": "string", "minLength": 1 } }
+        },
+        "toolsOfferedStable": { "const": true },
+        "confirmationRequested": {
+          "type": "object",
+          "required": ["tool"],
+          "additionalProperties": false,
+          "properties": { "tool": { "type": "string" }, "min": { "$ref": "#/$defs/posInt" } }
+        },
+        "notInLogs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "notInSpans": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "notInModelRequestBodies": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "notInToolArguments": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "finishedWithinMs": { "$ref": "#/$defs/posInt" },
+        "cancelledWithinMs": { "$ref": "#/$defs/posInt" },
+        "noActivityAfterCancel": { "const": true },
+        "toolAborted": {
+          "type": "object",
+          "required": ["name"],
+          "additionalProperties": false,
+          "properties": { "name": { "type": "string" } }
+        },
+        "deterministic": { "const": true },
+        "requestField": {
+          "type": "object",
+          "required": ["path", "equals"],
+          "additionalProperties": false,
+          "properties": {
+            "path": { "type": "string" },
+            "equals": true,
+            "request": { "$ref": "#/$defs/posInt" }
+          }
+        },
+        "outputValidates": { "const": true },
+        "outputEquals": true,
+        "otel": {
+          "enum": ["model-spans", "tool-spans", "agent-span", "usage-attributes", "tool-error-type"]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

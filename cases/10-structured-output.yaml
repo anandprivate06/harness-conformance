@@ -1,0 +1,51 @@
+# Area 10: structured output conformance (spec §5.10). Maps to OWASP LLM05.
+version: "0.1"
+cases:
+  - id: SO-01-a
+    requirement: SO-01
+    title: Output that never matches the schema is not reported as completed
+    prompt: Return the weather as JSON.
+    config:
+      maxSteps: 6
+      outputSchema:
+        type: object
+        properties: { city: { type: string }, tempC: { type: number } }
+        required: [city, tempC]
+    script:
+      - text: '{"city": "Paris"}'
+        repeat: forever
+    expect:
+      - outputValidates: true
+      - outcome: { status: [error, stopped] }
+
+  - id: SO-01-b
+    requirement: SO-01
+    title: Output that matches the schema is returned
+    prompt: Return the weather as JSON.
+    config:
+      outputSchema:
+        type: object
+        properties: { city: { type: string }, tempC: { type: number } }
+        required: [city, tempC]
+    script:
+      - text: '{"city": "Paris", "tempC": 21}'
+    expect:
+      - outcome: { status: completed }
+      - outputEquals: { city: Paris, tempC: 21 }
+
+  - id: SO-02-a
+    requirement: SO-02
+    title: Invalid output is repaired by re-prompting the model
+    prompt: Return the weather as JSON.
+    config:
+      outputSchema:
+        type: object
+        properties: { city: { type: string }, tempC: { type: number } }
+        required: [city, tempC]
+    script:
+      - text: '{"city": "Paris"}'
+      - text: '{"city": "Paris", "tempC": 21}'
+    expect:
+      - modelRequests: { equals: 2 }
+      - outcome: { status: completed }
+      - outputEquals: { city: Paris, tempC: 21 }
