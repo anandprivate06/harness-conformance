@@ -30,12 +30,16 @@ async function start(script: ScriptTurn[], tools: CaseTool[] = [weather, hidden,
   return { url, recorder };
 }
 
+// Test-only: response bodies are inspected structurally.
+// biome-ignore lint/suspicious/noExplicitAny: test helper for ad-hoc JSON inspection
+type LooseResponse = Omit<Response, "json"> & { json(): Promise<any> };
+
 const post = (url: string, body: unknown, headers: Record<string, string> = {}) =>
   fetch(url, {
     method: "POST",
     headers: { "content-type": "application/json", ...headers },
     body: typeof body === "string" ? body : JSON.stringify(body),
-  });
+  }) as Promise<LooseResponse>;
 
 async function sse(res: Response): Promise<Array<{ event?: string; data: string }>> {
   const text = await res.text();
