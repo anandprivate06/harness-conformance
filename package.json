@@ -1,0 +1,63 @@
+{
+  "name": "harness-conformance",
+  "version": "0.1.0",
+  "description": "An open conformance test suite for AI agent harnesses: tool-call validity, error handling, loop limits, cancellation, prompt-injection resistance, secret redaction, confirmation guards and OpenTelemetry GenAI spans.",
+  "license": "Apache-2.0",
+  "author": "Anand Mishra",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "harness-conformance": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "cases",
+    "schema",
+    "spec",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "ai",
+    "agents",
+    "llm",
+    "harness",
+    "conformance",
+    "testing",
+    "mcp",
+    "opentelemetry",
+    "owasp",
+    "prompt-injection"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "vitest run",
+    "conformance": "node dist/cli.js run --adapter reference --out reports/reference",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.0",
+    "@types/node": "^22.10.0",
+    "typescript": "~5.9.3",
+    "vitest": "~4.0.18"
+  }
+}
