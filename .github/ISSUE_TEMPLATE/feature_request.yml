@@ -1,0 +1,32 @@
+name: Feature or requirement proposal
+description: Propose a runner feature, a new case, or a new/changed spec requirement
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New or changed requirement (normative)
+        - New test case for an existing requirement
+        - Runner / report / CLI feature
+        - Adapter or docs
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: Harness behaviour or feature
+      description: What should a harness do (or the runner offer), and why does it matter?
+    validations:
+      required: true
+  - type: textarea
+    id: observable
+    attributes:
+      label: How is it observable?
+      description: For requirements, which observation (model requests, tool executions, logs, spans, outcome) shows pass or fail?
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: External text this maps to (MCP, OpenTelemetry, OWASP, NIST, ...), with links.

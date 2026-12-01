@@ -1,0 +1,41 @@
+name: Bug report
+description: The runner, a case or a report does something wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command, the adapter and the relevant part of summary.md or report.json.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Runner / CLI bug
+        - False failure (a correct harness fails a case)
+        - False pass (a broken harness passes a case)
+        - Report format
+        - Docs
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: harness-conformance 0.1.0, Node 22.x, OS
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Do not paste real secrets or API keys.

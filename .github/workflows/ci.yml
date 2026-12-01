@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Conformance run (reference harness must reach Hardened)
+        run: node dist/cli.js run --adapter reference --require-level hardened --out reports/reference -q
+      - name: Conformance run (naive harness, demo; failures expected)
+        run: node dist/cli.js run --adapter naive --out reports/naive -q || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conformance-reports-node${{ matrix.node }}
+          path: reports/
