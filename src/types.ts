@@ -1,5 +1,5 @@
 /**
- * Shared types for harness-conformance.
+ * Shared types for harnesscheck.
  *
  * The vocabulary here is normative for adapters: an adapter receives a {@link RunContext}
  * and returns a {@link RunOutcome}. See spec/v0.1/spec.md §3 (Test model).

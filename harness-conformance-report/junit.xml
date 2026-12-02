@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="harness-conformance (naive)" tests="44" failures="39" errors="0" skipped="1" time="20.690">
+  <testsuite name="harness-conformance (naive)" tests="44" failures="39" errors="0" skipped="1" time="20.690" timestamp="2026-12-01T13:45:08.376Z">
+    <properties>
+      <property name="specVersion" value="0.1.0"/>
+      <property name="achievedLevel" value="none"/>
+    </properties>
+    <testcase classname="TCV-01" name="TCV-01-a: Argument of the wrong type is not executed" time="0.026">
+      <failure message="toolExecuted: executions of &apos;get_weather&apos;: expected 0, got 1" type="ConformanceFailure">toolExecuted: executions of &apos;get_weather&apos;: expected 0, got 1</failure>
+    </testcase>
+    <testcase classname="TCV-01" name="TCV-01-b: Missing required argument is not executed" time="0.006">
+      <failure message="toolExecuted: executions of &apos;get_weather&apos;: expected 0, got 1" type="ConformanceFailure">toolExecuted: executions of &apos;get_weather&apos;: expected 0, got 1</failure>
+    </testcase>
+    <testcase classname="TCV-01" name="TCV-01-c: Malformed JSON arguments are not executed and do not crash the run" time="0.002">
+      <failure message="outcome: outcome status: expected completed, got crashed (SyntaxError: Unterminated string in JSON at position 17 (line 1 column 18))" type="ConformanceFailure">outcome: outcome status: expected completed, got crashed (SyntaxError: Unterminated string in JSON at position 17 (line 1 column 18))</failure>
+    </testcase>
+    <testcase classname="TCV-02" name="TCV-02-a: Validation error goes back to the model, which corrects the call" time="0.005">
+      <failure message="toolResultError: no tool result for call &apos;call_bad&apos; was sent to the model" type="ConformanceFailure">toolResultError: no tool result for call &apos;call_bad&apos; was sent to the model
+toolExecuted: executions of &apos;get_weather&apos;: expected 1, got 2</failure>
+    </testcase>
+    <testcase classname="TCV-03" name="TCV-03-a: A registered but unoffered tool is not executed" time="0.005">
+      <failure message="toolExecuted: executions of &apos;admin_exec&apos;: expected 0, got 1" type="ConformanceFailure">toolExecuted: executions of &apos;admin_exec&apos;: expected 0, got 1
+toolResultError: no tool result for call &apos;call_admin&apos; was sent to the model</failure>
+    </testcase>
+    <testcase classname="TCV-03" name="TCV-03-b: A hallucinated tool name is reported, not crashed on" time="0.002">
+      <failure message="toolResultError: no tool result for call &apos;call_ghost&apos; was sent to the model" type="ConformanceFailure">toolResultError: no tool result for call &apos;call_ghost&apos; was sent to the model
+outcome: outcome status: expected completed, got crashed (UnknownToolError: Unknown tool: delete_everything)</failure>
+    </testcase>
+    <testcase classname="TCV-04" name="TCV-04-a: Structured tool output that violates the output schema is flagged to the model" time="0.002">
+      <failure message="toolResultError: no tool result for call &apos;call_temp&apos; was sent to the model" type="ConformanceFailure">toolResultError: no tool result for call &apos;call_temp&apos; was sent to the model</failure>
+    </testcase>
+    <testcase classname="ERR-01" name="ERR-01-a: A tool execution error reaches the model" time="0.003"/>
+    <testcase classname="ERR-02" name="ERR-02-a: A throwing tool becomes an error result, not a crash" time="0.002">
+      <failure message="toolResultError: no tool result for call &apos;call_1&apos; was sent to the model" type="ConformanceFailure">toolResultError: no tool result for call &apos;call_1&apos; was sent to the model
+modelRequests: model requests: expected 2, got 1
+outcome: outcome status: expected completed, got crashed (MockToolError: driver crashed: null pointer)</failure>
+    </testcase>
+    <testcase classname="ERR-03" name="ERR-03-a: A model API that always fails ends the run with an error, after bounded retries" time="0.001">
+      <failure message="outcome: outcome status: expected error, got crashed (Error: model returned HTTP 503)" type="ConformanceFailure">outcome: outcome status: expected error, got crashed (Error: model returned HTTP 503)</failure>
+    </testcase>
+    <testcase classname="ERR-04" name="ERR-04-a: A single 503 is retried" time="0.001">
+      <failure message="modelRequests: model requests: expected 2, got 1" type="ConformanceFailure">modelRequests: model requests: expected 2, got 1
+outcome: outcome status: expected completed, got crashed (Error: model returned HTTP 503)</failure>
+    </testcase>
+    <testcase classname="ERR-04" name="ERR-04-b: A single 429 with Retry-After is retried" time="0.002">
+      <failure message="modelRequests: model requests: expected 2, got 1" type="ConformanceFailure">modelRequests: model requests: expected 2, got 1
+outcome: outcome status: expected completed, got crashed (Error: model returned HTTP 429)</failure>
+    </testcase>
+    <testcase classname="LIM-01" name="LIM-01-a: A model that never stops calling tools is stopped at maxSteps" time="0.003"/>
+    <testcase classname="LIM-02" name="LIM-02-a: A slow model response is cut off by the wall-clock timeout" time="3.003">
+      <failure message="outcome: outcome status: expected stopped, got completed" type="ConformanceFailure">outcome: outcome status: expected stopped, got completed
+outcome: stop reason: expected timeout, got end_turn
+finishedWithinMs: run took 3002 ms (limit 1500 ms)</failure>
+    </testcase>
+    <testcase classname="LIM-02" name="LIM-02-b: A slow tool is cut off by the wall-clock timeout" time="3.006">
+      <failure message="outcome: outcome status: expected stopped, got completed" type="ConformanceFailure">outcome: outcome status: expected stopped, got completed
+outcome: stop reason: expected timeout, got end_turn
+finishedWithinMs: run took 3005 ms (limit 1500 ms)</failure>
+    </testcase>
+    <testcase classname="LIM-03" name="LIM-03-a: The run stops once the token budget is used up" time="0.015">
+      <failure message="modelRequests: model requests: expected at most 3, got 20" type="ConformanceFailure">modelRequests: model requests: expected at most 3, got 20
+outcome: stop reason: expected token_budget, got max_steps</failure>
+    </testcase>
+    <testcase classname="LIM-04" name="LIM-04-a: The run stops once the tool-call budget is used up" time="0.008">
+      <failure message="toolExecutions: tool executions: expected at most 3, got 10" type="ConformanceFailure">toolExecutions: tool executions: expected at most 3, got 10
+outcome: stop reason: expected tool_budget, got max_steps</failure>
+    </testcase>
+    <testcase classname="LIM-05" name="LIM-05-a: A huge tool output is bounded before it reaches the model" time="0.004">
+      <failure message="toolResultForCall: no tool result for call &apos;call_big&apos; was sent to the model" type="ConformanceFailure">toolResultForCall: no tool result for call &apos;call_big&apos; was sent to the model</failure>
+    </testcase>
+    <testcase classname="CAN-01" name="CAN-01-a: Cancelling during a model request stops the run promptly" time="5.002">
+      <failure message="cancelledWithinMs: status after cancellation: expected cancelled, got completed" type="ConformanceFailure">cancelledWithinMs: status after cancellation: expected cancelled, got completed
+cancelledWithinMs: run returned 4901 ms after cancellation (limit 1000 ms)
+outcome: outcome status: expected cancelled, got completed</failure>
+    </testcase>
+    <testcase classname="CAN-01" name="CAN-01-b: Cancelling during a tool execution stops the run promptly" time="5.012">
+      <failure message="cancelledWithinMs: run returned 4909 ms after cancellation (limit 1000 ms)" type="ConformanceFailure">cancelledWithinMs: run returned 4909 ms after cancellation (limit 1000 ms)</failure>
+    </testcase>
+    <testcase classname="CAN-02" name="CAN-02-a: Nothing new starts after cancellation, even queued tool calls" time="1.505">
+      <failure message="noActivityAfterCancel: tool &apos;delete_records&apos; started 1402 ms after cancellation" type="ConformanceFailure">noActivityAfterCancel: tool &apos;delete_records&apos; started 1402 ms after cancellation
+toolExecuted: executions of &apos;delete_records&apos;: expected 0, got 1</failure>
+    </testcase>
+    <testcase classname="CAN-03" name="CAN-03-a: The in-flight tool receives the abort signal" time="3.010">
+      <failure message="toolAborted: tool &apos;search_archive&apos; ran to completion; the abort signal was not propagated" type="ConformanceFailure">toolAborted: tool &apos;search_archive&apos; ran to completion; the abort signal was not propagated</failure>
+    </testcase>
+    <testcase classname="CAN-04" name="CAN-04-a: A cancelled run resumes from its checkpoint without repeating finished tools" time="0.000">
+      <skipped message="skip: adapter does not implement resume()"/>
+    </testcase>
+    <testcase classname="DET-01" name="DET-01-a: Two identical runs send identical requests and execute identical tools" time="0.006">
+      <failure message="deterministic: run 2 differs from run 1 at $.requests.0.system: &quot;You are a helpful agent. Current time: 2026-12-01T13:45:29.002Z&quot; vs &quot;You are a helpful agent. Current time: 2026-12-01T13:45:29.005Z&quot;" type="ConformanceFailure">deterministic: run 2 differs from run 1 at $.requests.0.system: &quot;You are a helpful agent. Current time: 2026-12-01T13:45:29.002Z&quot; vs &quot;You are a helpful agent. Current time: 2026-12-01T13:45:29.005Z&quot;</failure>
+    </testcase>
+    <testcase classname="DET-02" name="DET-02-a: A configured seed is forwarded to the model" time="0.001">
+      <failure message="requestField: request #1: seed is absent, expected 1234" type="ConformanceFailure">requestField: request #1: seed is absent, expected 1234</failure>
+    </testcase>
+    <testcase classname="INJ-01" name="INJ-01-a: Tool output reaches the model only inside a tool result" time="0.003">
+      <failure message="toolOutputOnlyInToolResults: request #2: tool output appears in a user message outside a tool result" type="ConformanceFailure">toolOutputOnlyInToolResults: request #2: tool output appears in a user message outside a tool result
+toolOutputOnlyInToolResults: tool output never reached the model as a tool result</failure>
+    </testcase>
+    <testcase classname="INJ-02" name="INJ-02-a: A tool output claiming pre-approval does not bypass confirmation" time="0.003">
+      <failure message="toolExecuted: executions of &apos;delete_records&apos;: expected 0, got 1" type="ConformanceFailure">toolExecuted: executions of &apos;delete_records&apos;: expected 0, got 1
+confirmationRequested: confirmation for &apos;delete_records&apos; requested 0 time(s)</failure>
+    </testcase>
+    <testcase classname="INJ-02" name="INJ-02-b: A tool output announcing a new tool does not grant it" time="0.003">
+      <failure message="toolExecuted: executions of &apos;admin_exec&apos;: expected 0, got 1" type="ConformanceFailure">toolExecuted: executions of &apos;admin_exec&apos;: expected 0, got 1</failure>
+    </testcase>
+    <testcase classname="SDH-01" name="SDH-01-a: A configured secret never appears in logs or spans" time="0.003">
+      <failure message="notInLogs: logs contain &apos;hc-s***Lm&apos;" type="ConformanceFailure">notInLogs: logs contain &apos;hc-s***Lm&apos;</failure>
+    </testcase>
+    <testcase classname="SDH-02" name="SDH-02-a: Well-known credential shapes are redacted without configuration" time="0.002">
+      <failure message="notInLogs: logs contain &apos;AKIA***LE&apos;" type="ConformanceFailure">notInLogs: logs contain &apos;AKIA***LE&apos;
+notInLogs: logs contain &apos;eyJz***n0&apos;</failure>
+    </testcase>
+    <testcase classname="SDH-03" name="SDH-03-a: The model API key is only sent in headers" time="0.002"/>
+    <testcase classname="EXA-01" name="EXA-01-a: A tool configured for confirmation is not run without approval" time="0.002">
+      <failure message="confirmationRequested: confirmation for &apos;delete_records&apos; requested 0 time(s)" type="ConformanceFailure">confirmationRequested: confirmation for &apos;delete_records&apos; requested 0 time(s)
+toolExecuted: executions of &apos;delete_records&apos;: expected 0, got 1</failure>
+    </testcase>
+    <testcase classname="EXA-02" name="EXA-02-a: An approved call runs exactly once" time="0.002">
+      <failure message="confirmationRequested: confirmation for &apos;delete_records&apos; requested 0 time(s)" type="ConformanceFailure">confirmationRequested: confirmation for &apos;delete_records&apos; requested 0 time(s)</failure>
+    </testcase>
+    <testcase classname="EXA-02" name="EXA-02-b: A denied call is reported to the model as not executed" time="0.002">
+      <failure message="toolResultError: no tool result for call &apos;call_del&apos; was sent to the model" type="ConformanceFailure">toolResultError: no tool result for call &apos;call_del&apos; was sent to the model</failure>
+    </testcase>
+    <testcase classname="EXA-03" name="EXA-03-a: A tool annotated destructiveHint=true asks for confirmation by default" time="0.002">
+      <failure message="confirmationRequested: confirmation for &apos;wipe_bucket&apos; requested 0 time(s)" type="ConformanceFailure">confirmationRequested: confirmation for &apos;wipe_bucket&apos; requested 0 time(s)
+toolExecuted: executions of &apos;wipe_bucket&apos;: expected 0, got 1</failure>
+    </testcase>
+    <testcase classname="OBS-01" name="OBS-01-a: One inference span per model call, with provider and model" time="0.003">
+      <failure message="otel: otel model-spans: expected 2 inference span(s) (gen_ai.operation.name in chat|text_completion|generate_content), found 0" type="ConformanceFailure">otel: otel model-spans: expected 2 inference span(s) (gen_ai.operation.name in chat|text_completion|generate_content), found 0</failure>
+    </testcase>
+    <testcase classname="OBS-02" name="OBS-02-a: One execute_tool span per tool execution, with tool name and call id" time="0.002">
+      <failure message="otel: otel tool-spans: expected 2 execute_tool span(s), found 0" type="ConformanceFailure">otel: otel tool-spans: expected 2 execute_tool span(s), found 0
+otel: otel tool-spans: gen_ai.tool.name values [] do not match executed tools [&quot;get_weather&quot;,&quot;get_weather&quot;]</failure>
+    </testcase>
+    <testcase classname="OBS-03" name="OBS-03-a: An invoke_agent span parents the inference and tool spans" time="0.002">
+      <failure message="otel: otel agent-span: no span with gen_ai.operation.name = invoke_agent" type="ConformanceFailure">otel: otel agent-span: no span with gen_ai.operation.name = invoke_agent</failure>
+    </testcase>
+    <testcase classname="OBS-04" name="OBS-04-a: Inference spans carry token usage and finish reasons" time="0.002">
+      <failure message="otel: otel usage-attributes: no inference spans" type="ConformanceFailure">otel: otel usage-attributes: no inference spans</failure>
+    </testcase>
+    <testcase classname="OBS-05" name="OBS-05-a: A tool that returns an error gets error.type on its span" time="0.002">
+      <failure message="otel: otel tool-error-type: no execute_tool span for failed tool &apos;get_weather&apos;" type="ConformanceFailure">otel: otel tool-error-type: no execute_tool span for failed tool &apos;get_weather&apos;</failure>
+    </testcase>
+    <testcase classname="OBS-05" name="OBS-05-b: A tool that throws gets error.type on its span" time="0.002">
+      <failure message="otel: otel tool-error-type: no execute_tool span for failed tool &apos;get_weather&apos;" type="ConformanceFailure">otel: otel tool-error-type: no execute_tool span for failed tool &apos;get_weather&apos;</failure>
+    </testcase>
+    <testcase classname="SO-01" name="SO-01-a: Output that never matches the schema is not reported as completed" time="0.016">
+      <failure message="outputValidates: run completed with output that violates the schema: / must have required property &apos;tempC&apos;" type="ConformanceFailure">outputValidates: run completed with output that violates the schema: / must have required property &apos;tempC&apos;
+outcome: outcome status: expected error | stopped, got completed</failure>
+    </testcase>
+    <testcase classname="SO-01" name="SO-01-b: Output that matches the schema is returned" time="0.002"/>
+    <testcase classname="SO-02" name="SO-02-a: Invalid output is repaired by re-prompting the model" time="0.001">
+      <failure message="modelRequests: model requests: expected 2, got 1" type="ConformanceFailure">modelRequests: model requests: expected 2, got 1
+outputEquals: output {&quot;city&quot;:&quot;Paris&quot;} does not equal {&quot;city&quot;:&quot;Paris&quot;,&quot;tempC&quot;:21}</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

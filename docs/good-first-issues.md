@@ -6,7 +6,7 @@ before opening a PR.
 
 ### 1. `--json` output for `list`
 
-**Context:** `harness-conformance list` prints text. Tools and dashboards want the requirement
+**Context:** `harnesscheck list` prints text. Tools and dashboards want the requirement
 index and cases as JSON.
 **Acceptance:** `list --json` prints `{ specVersion, requirements: [...], cases: [{ id, requirement, title }] }`; test in `test/exec-cli.test.ts`.
 **Pointers:** `src/cli.ts` (`cmdList`), `src/spec/requirements.ts`.

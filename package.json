@@ -1,5 +1,5 @@
 {
-  "name": "harness-conformance",
+  "name": "harnesscheck",
   "version": "0.1.0",
   "description": "An open conformance test suite for AI agent harnesses: tool-call validity, error handling, loop limits, cancellation, prompt-injection resistance, secret redaction, confirmation guards and OpenTelemetry GenAI spans.",
   "license": "Apache-2.0",
@@ -9,7 +9,7 @@
     "node": ">=20"
   },
   "bin": {
-    "harness-conformance": "dist/cli.js"
+    "harnesscheck": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

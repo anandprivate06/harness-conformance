@@ -10,12 +10,12 @@ import { AREAS, levelRank, REQUIREMENTS, SPEC_VERSION } from "./spec/requirement
 import { LEVELS, type Level, type WireFormat } from "./types.js";
 import { VERSION } from "./version.js";
 
-const HELP = `harness-conformance ${VERSION} (spec v${SPEC_VERSION})
+const HELP = `harnesscheck ${VERSION} (spec v${SPEC_VERSION})
 
 Usage:
-  harness-conformance run --adapter <adapter> [options]
-  harness-conformance list [--cases <path>]
-  harness-conformance validate [<path>]
+  harnesscheck run --adapter <adapter> [options]
+  harnesscheck list [--cases <path>]
+  harnesscheck validate [<path>]
 
 Adapters:
   ${Object.keys(BUILTIN_ADAPTERS).join(", ")}
@@ -24,7 +24,7 @@ Adapters:
 
 Options for run:
   --adapter, -a <spec>    harness adapter (required)
-  --out, -o <dir>         report directory (default: ./harness-conformance-report)
+  --out, -o <dir>         report directory (default: ./harnesscheck-report)
   --cases <path>          case file or directory (default: shipped cases; levels only on full runs)
   --only <ids>            comma-separated case or requirement id prefixes, e.g. TCV,LIM-02
   --level <level>         only run requirements up to core | standard | hardened
@@ -96,7 +96,7 @@ async function cmdRun(argv: string[]): Promise<number> {
   const quiet = values.quiet === true;
   if (!quiet)
     process.stdout.write(
-      `harness-conformance ${VERSION}: running spec v${SPEC_VERSION} against '${adapter.name}'\n\n`,
+      `harnesscheck ${VERSION}: running spec v${SPEC_VERSION} against '${adapter.name}'\n\n`,
     );
   const report = await runSuite(adapter, {
     casesPath: values.cases,
@@ -122,7 +122,7 @@ async function cmdRun(argv: string[]): Promise<number> {
   } catch {
     /* ignore */
   }
-  const outDir = resolve(values.out ?? "harness-conformance-report");
+  const outDir = resolve(values.out ?? "harnesscheck-report");
   const files = writeReports(report, outDir);
   const s = report.summary;
   const badge = toBadge(report);

@@ -2,7 +2,7 @@
 
 Cases are data: YAML files in [`cases/`](../cases) validated by
 [`schema/case.schema.json`](../schema/case.schema.json) (JSON Schema 2020-12). Run
-`npx harness-conformance validate cases/` after editing.
+`npx harnesscheck validate cases/` after editing.
 
 ## Anatomy
 

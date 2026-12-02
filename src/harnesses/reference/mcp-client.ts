@@ -45,7 +45,7 @@ export class SimpleMcpClient {
     await this.rpc("initialize", {
       protocolVersion: "2025-06-18",
       capabilities: {},
-      clientInfo: { name: "harness-conformance-reference", version: "0.1.0" },
+      clientInfo: { name: "harnesscheck-reference", version: "0.1.0" },
     });
     await this.fetchImpl(this.url, {
       method: "POST",

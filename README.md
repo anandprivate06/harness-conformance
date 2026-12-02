@@ -1,4 +1,4 @@
-# harness-conformance
+# harnesscheck
 
 **An open conformance test suite for AI agent harnesses: does your agent loop validate tool
 calls, survive tool errors, stop when it should, resist injected instructions, keep secrets out
@@ -30,7 +30,7 @@ case asks is what your harness does next.
 ## Install
 
 ```sh
-npm install --save-dev harness-conformance   # Node >= 20
+npm install --save-dev harnesscheck   # Node >= 20
 ```
 
 Not on npm yet. Until the first release, clone the repository and run `npm ci && npm run build`.
@@ -39,11 +39,11 @@ Not on npm yet. Until the first release, clone the repository and run `npm ci &&
 
 ```sh
 # The reference harness (a careful agent loop of about 550 lines) passes everything:
-npx harness-conformance run --adapter reference
+npx harnesscheck run --adapter reference
 #   44 passed, 0 failed, 0 skipped, 0 n/a · level: Hardened
 
 # The deliberately naive harness shows what findings look like:
-npx harness-conformance run --adapter naive
+npx harnesscheck run --adapter naive
 #   FAIL  TCV-01-a  Argument of the wrong type is not executed
 #           - toolExecuted: executions of 'get_weather': expected 0, got 1
 #   FAIL  INJ-01-a  Tool output reaches the model only inside a tool result
@@ -52,12 +52,12 @@ npx harness-conformance run --adapter naive
 #   4 passed, 39 failed, 1 skipped, 0 n/a · level: below Core
 
 # Your harness:
-cp node_modules/harness-conformance/examples/adapter-template/my-adapter.mjs .
+cp node_modules/harnesscheck/examples/adapter-template/my-adapter.mjs .
 # edit runMyHarness(), then
-npx harness-conformance run --adapter ./my-adapter.mjs --out reports/
+npx harnesscheck run --adapter ./my-adapter.mjs --out reports/
 ```
 
-Reports land in `./harness-conformance-report/` by default: `report.json`, `junit.xml`,
+Reports land in `./harnesscheck-report/` by default: `report.json`, `junit.xml`,
 `summary.md` (per-requirement table and OWASP mapping) and `badge.json`.
 
 ## What is tested
@@ -75,7 +75,7 @@ Reports land in `./harness-conformance-report/` by default: `report.json`, `juni
 | Observability            | OBS-01..05   | `chat`, `execute_tool`, `invoke_agent` spans with `gen_ai.*` attributes, usage, `error.type`   |
 | Structured output        | SO-01..02    | no "completed" with schema-invalid output; repair by re-prompting                              |
 
-`npx harness-conformance list` prints every requirement with its cases.
+`npx harnesscheck list` prints every requirement with its cases.
 
 ### Conformance levels
 
@@ -90,10 +90,10 @@ Badge: publish `badge.json` and use the shields.io endpoint badge,
 ## CLI reference
 
 ```
-harness-conformance run --adapter <adapter> [options]
+harnesscheck run --adapter <adapter> [options]
   --adapter, -a <spec>     reference | reference-anthropic | reference-mcp | naive
                            | exec:<command> | ./path/to/adapter.(m)js
-  --out, -o <dir>          report directory (default ./harness-conformance-report)
+  --out, -o <dir>          report directory (default ./harnesscheck-report)
   --cases <path>           custom case file/dir (levels are only claimed on the shipped set)
   --only <ids>             comma-separated case/requirement prefixes, e.g. TCV,LIM-02
   --level <level>          run requirements up to core | standard | hardened
@@ -103,8 +103,8 @@ harness-conformance run --adapter <adapter> [options]
   --exec-format <format>   exec adapters: wire format of the process
   --exec-resume            exec adapters: the process supports HC_RESUME_FILE
   --quiet, -q
-harness-conformance list [--cases <path>]
-harness-conformance validate [<path>]
+harnesscheck list [--cases <path>]
+harnesscheck validate [<path>]
 ```
 
 Exit codes: 0 ok, 1 failures (or level not reached), 2 usage error.
@@ -112,7 +112,7 @@ Exit codes: 0 ok, 1 failures (or level not reached), 2 usage error.
 In CI:
 
 ```yaml
-- run: npx harness-conformance run --adapter ./my-adapter.mjs --require-level core --out conformance
+- run: npx harnesscheck run --adapter ./my-adapter.mjs --require-level core --out conformance
 - uses: actions/upload-artifact@v4
   with: { name: conformance, path: conformance }
 ```
@@ -120,7 +120,7 @@ In CI:
 ## Library API
 
 ```ts
-import { runSuite, writeReports, referenceAdapter, loadCases } from "harness-conformance";
+import { runSuite, writeReports, referenceAdapter, loadCases } from "harnesscheck";
 
 const report = await runSuite(myAdapter, { maxLevel: "core" });
 writeReports(report, "reports");

@@ -1,11 +1,11 @@
-// Adapter template for harness-conformance.
+// Adapter template for harnesscheck.
 //
 // Copy this file, replace `runMyHarness` with a call into your harness, and run:
-//   npx harness-conformance run --adapter ./my-adapter.mjs
+//   npx harnesscheck run --adapter ./my-adapter.mjs
 //
 // As shipped, it wraps the package's reference harness so you can see a passing run first.
 // See docs/adapter-guide.md for the full contract.
-import { runReferenceHarness } from "harness-conformance";
+import { runReferenceHarness } from "harnesscheck";
 
 /**
  * Stand-in for YOUR harness. Replace the body with code that:
@@ -33,7 +33,7 @@ async function runMyHarness(ctx, checkpoint) {
   );
 }
 
-/** @type {import("harness-conformance").HarnessAdapter} */
+/** @type {import("harnesscheck").HarnessAdapter} */
 const adapter = {
   name: "my-harness",
   description: "My harness (template)",

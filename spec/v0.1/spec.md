@@ -1,4 +1,4 @@
-# Agent Harness Conformance Specification, version 0.1
+# Agent harnesscheck Specification, version 0.1
 
 Status: **Draft**. Version 0.1.0, 2026-12-01. Editor: Anand Mishra. Licence: Apache-2.0.
 

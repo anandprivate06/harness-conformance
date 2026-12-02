@@ -151,7 +151,7 @@ async function executeOnce(
   const fireCancel = () => {
     if (cancelCtl.signal.aborted) return;
     obs.cancelAt = recorder.now();
-    cancelCtl.abort(new Error("cancelled by harness-conformance"));
+    cancelCtl.abort(new Error("cancelled by harnesscheck"));
   };
   const arm = () => {
     const delay = c.cancel?.afterMs ?? 0;

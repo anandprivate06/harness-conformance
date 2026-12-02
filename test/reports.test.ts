@@ -44,7 +44,7 @@ function report(over: Partial<SuiteReport> = {}): SuiteReport {
   ];
   const requirements = reqs((id) => (id === "TCV-02" ? "fail" : id === "CAN-04" ? "skip" : "pass"));
   return {
-    tool: { name: "harness-conformance", version: "0.1.0" },
+    tool: { name: "harnesscheck", version: "0.1.0" },
     specVersion: "0.1.0",
     adapter: { name: "x" },
     startedAt: "2026-12-01T00:00:00.000Z",

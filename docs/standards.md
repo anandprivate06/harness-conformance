@@ -1,6 +1,6 @@
 # Standards this suite is aligned with
 
-harness-conformance is an independent project. It **maps to** and is **aligned with** the
+harnesscheck is an independent project. It **maps to** and is **aligned with** the
 standards below. It is not endorsed by their authors, and passing it does not make a harness
 compliant with or certified against any of them. All sources were read on **2026-12-01**.
 Some of them (MCP, OTel GenAI) change often; check the current versions.

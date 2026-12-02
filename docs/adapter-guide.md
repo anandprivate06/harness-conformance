@@ -16,7 +16,7 @@ There are two kinds:
 ## The in-process interface
 
 ```ts
-import type { HarnessAdapter, RunContext, RunOutcome } from "harness-conformance";
+import type { HarnessAdapter, RunContext, RunOutcome } from "harnesscheck";
 
 const adapter: HarnessAdapter = {
   name: "my-harness",
@@ -86,7 +86,7 @@ For `--adapter "exec:python my_harness.py"` the suite starts the process once pe
 implementation of this contract:
 
 ```sh
-npx harness-conformance run --adapter "exec:node dist/harnesses/reference/cli.js" --exec-resume
+npx harnesscheck run --adapter "exec:node dist/harnesses/reference/cli.js" --exec-resume
 ```
 
 ## Wrapping real harnesses (sketches)
@@ -149,4 +149,4 @@ handle `SIGTERM`, and write `HC_OUTCOME_FILE`.
 - [ ] Pass `ctx.signal` down; return `cancelled` on abort.
 - [ ] Send logs to `ctx.log`; send spans to `ctx.exportSpans` or the OTLP URL, flushed before returning.
 - [ ] Return the outcome; don't throw for expected failures.
-- [ ] Run `harness-conformance run --adapter ./my-adapter.mjs` and read `summary.md`.
+- [ ] Run `harnesscheck run --adapter ./my-adapter.mjs` and read `summary.md`.

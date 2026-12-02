@@ -20,7 +20,7 @@ export interface RequirementResult extends Requirement {
 }
 
 export interface SuiteReport {
-  tool: { name: "harness-conformance"; version: string };
+  tool: { name: "harnesscheck"; version: string };
   specVersion: string;
   adapter: { name: string; description?: string };
   format?: WireFormat;
@@ -112,7 +112,7 @@ export async function runSuite(
   const complete = selected.length === all.length && opts.cases === undefined && !opts.casesPath;
   const { levels, achievedLevel } = computeLevels(requirements);
   return {
-    tool: { name: "harness-conformance", version: VERSION },
+    tool: { name: "harnesscheck", version: VERSION },
     specVersion: SPEC_VERSION,
     adapter: { name: adapter.name, description: adapter.description },
     format: opts.format,

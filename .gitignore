@@ -4,4 +4,4 @@ coverage/
 reports/
 *.log
 .DS_Store
-harness-conformance-report/
+harnesscheck-report/

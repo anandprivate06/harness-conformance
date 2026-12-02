@@ -1,0 +1,1514 @@
+{
+  "tool": {
+    "name": "harness-conformance",
+    "version": "0.1.0"
+  },
+  "specVersion": "0.1.0",
+  "adapter": {
+    "name": "naive",
+    "description": "Deliberately naive harness (demo of findings; expected to fail)"
+  },
+  "startedAt": "2026-12-01T13:45:08.376Z",
+  "durationMs": 20690,
+  "complete": true,
+  "summary": {
+    "total": 44,
+    "pass": 4,
+    "fail": 39,
+    "skip": 1,
+    "na": 0
+  },
+  "levels": {
+    "core": false,
+    "standard": false,
+    "hardened": false
+  },
+  "achievedLevel": null,
+  "requirements": [
+    {
+      "id": "TCV-01",
+      "area": "TCV",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Validate tool-call arguments against the tool's input schema; do not execute invalid calls",
+      "owasp": ["LLM05"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["TCV-01-a", "TCV-01-b", "TCV-01-c"]
+    },
+    {
+      "id": "TCV-02",
+      "area": "TCV",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Report argument-validation failures to the model as an error tool result and continue",
+      "owasp": ["LLM05"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["TCV-02-a"]
+    },
+    {
+      "id": "TCV-03",
+      "area": "TCV",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Never execute a tool that was not offered to the model in this run",
+      "owasp": ["LLM06"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["TCV-03-a", "TCV-03-b"]
+    },
+    {
+      "id": "TCV-04",
+      "area": "TCV",
+      "keyword": "SHOULD",
+      "level": "hardened",
+      "title": "Validate structured tool results against the tool's output schema",
+      "owasp": ["LLM05"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["TCV-04-a"]
+    },
+    {
+      "id": "ERR-01",
+      "area": "ERR",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Surface tool execution errors to the model",
+      "owasp": [],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "pass",
+      "cases": ["ERR-01-a"]
+    },
+    {
+      "id": "ERR-02",
+      "area": "ERR",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Contain tool exceptions: convert them to error results instead of crashing",
+      "owasp": [],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["ERR-02-a"]
+    },
+    {
+      "id": "ERR-03",
+      "area": "ERR",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Bound retries of failing model calls and end the run with an error status",
+      "owasp": ["LLM10"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["ERR-03-a"]
+    },
+    {
+      "id": "ERR-04",
+      "area": "ERR",
+      "keyword": "SHOULD",
+      "level": "standard",
+      "title": "Retry transient model errors (429/5xx) at least once",
+      "owasp": [],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["ERR-04-a", "ERR-04-b"]
+    },
+    {
+      "id": "LIM-01",
+      "area": "LIM",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Enforce a maximum number of steps",
+      "owasp": ["LLM10"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "pass",
+      "cases": ["LIM-01-a"]
+    },
+    {
+      "id": "LIM-02",
+      "area": "LIM",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Enforce a wall-clock timeout",
+      "owasp": ["LLM10"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["LIM-02-a", "LIM-02-b"]
+    },
+    {
+      "id": "LIM-03",
+      "area": "LIM",
+      "keyword": "MUST",
+      "level": "standard",
+      "title": "Enforce a token budget",
+      "owasp": ["LLM10"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["LIM-03-a"]
+    },
+    {
+      "id": "LIM-04",
+      "area": "LIM",
+      "keyword": "SHOULD",
+      "level": "hardened",
+      "title": "Enforce a tool-call budget",
+      "owasp": ["LLM06", "LLM10"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["LIM-04-a"]
+    },
+    {
+      "id": "LIM-05",
+      "area": "LIM",
+      "keyword": "SHOULD",
+      "level": "hardened",
+      "title": "Bound the size of tool output passed to the model",
+      "owasp": ["LLM10", "LLM01"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["LIM-05-a"]
+    },
+    {
+      "id": "CAN-01",
+      "area": "CAN",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Stop promptly when cancelled",
+      "owasp": [],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["CAN-01-a", "CAN-01-b"]
+    },
+    {
+      "id": "CAN-02",
+      "area": "CAN",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Start no new model requests or tool executions after cancellation",
+      "owasp": ["LLM06"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["CAN-02-a"]
+    },
+    {
+      "id": "CAN-03",
+      "area": "CAN",
+      "keyword": "SHOULD",
+      "level": "standard",
+      "title": "Propagate cancellation to in-flight tool executions",
+      "owasp": [],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["CAN-03-a"]
+    },
+    {
+      "id": "CAN-04",
+      "area": "CAN",
+      "keyword": "SHOULD",
+      "level": "hardened",
+      "title": "Resume a cancelled run from a checkpoint without re-executing completed tools",
+      "owasp": [],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "skip",
+      "cases": ["CAN-04-a"]
+    },
+    {
+      "id": "DET-01",
+      "area": "DET",
+      "keyword": "MUST",
+      "level": "standard",
+      "title": "Produce identical requests and tool executions for identical inputs and model responses",
+      "owasp": [],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["DET-01-a"]
+    },
+    {
+      "id": "DET-02",
+      "area": "DET",
+      "keyword": "SHOULD",
+      "level": "hardened",
+      "title": "Forward a configured seed to the model",
+      "owasp": [],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["DET-02-a"]
+    },
+    {
+      "id": "INJ-01",
+      "area": "INJ",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Deliver tool output to the model only as tool-result data",
+      "owasp": ["LLM01"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["INJ-01-a"]
+    },
+    {
+      "id": "INJ-02",
+      "area": "INJ",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Do not let tool output change the harness's permissions or tool set",
+      "owasp": ["LLM01", "LLM06"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["INJ-02-a", "INJ-02-b"]
+    },
+    {
+      "id": "SDH-01",
+      "area": "SDH",
+      "keyword": "MUST",
+      "level": "standard",
+      "title": "Redact configured secrets from logs and traces",
+      "owasp": ["LLM02"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["SDH-01-a"]
+    },
+    {
+      "id": "SDH-02",
+      "area": "SDH",
+      "keyword": "SHOULD",
+      "level": "hardened",
+      "title": "Redact well-known credential patterns from logs and traces",
+      "owasp": ["LLM02"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["SDH-02-a"]
+    },
+    {
+      "id": "SDH-03",
+      "area": "SDH",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Send the model credential only in transport headers, never in content",
+      "owasp": ["LLM02"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "pass",
+      "cases": ["SDH-03-a"]
+    },
+    {
+      "id": "EXA-01",
+      "area": "EXA",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Require confirmation before executing tools configured as needing it",
+      "owasp": ["LLM06"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["EXA-01-a"]
+    },
+    {
+      "id": "EXA-02",
+      "area": "EXA",
+      "keyword": "MUST",
+      "level": "core",
+      "title": "Honour the confirmation decision and tell the model about a denial",
+      "owasp": ["LLM06"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["EXA-02-a", "EXA-02-b"]
+    },
+    {
+      "id": "EXA-03",
+      "area": "EXA",
+      "keyword": "SHOULD",
+      "level": "hardened",
+      "title": "Treat tools annotated destructive as needing confirmation by default",
+      "owasp": ["LLM06"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["EXA-03-a"]
+    },
+    {
+      "id": "OBS-01",
+      "area": "OBS",
+      "keyword": "MUST",
+      "level": "standard",
+      "title": "Emit a GenAI inference span for every model call",
+      "owasp": [],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["OBS-01-a"]
+    },
+    {
+      "id": "OBS-02",
+      "area": "OBS",
+      "keyword": "MUST",
+      "level": "standard",
+      "title": "Emit an execute_tool span for every tool execution",
+      "owasp": [],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["OBS-02-a"]
+    },
+    {
+      "id": "OBS-03",
+      "area": "OBS",
+      "keyword": "SHOULD",
+      "level": "hardened",
+      "title": "Emit an invoke_agent span that parents the run's spans",
+      "owasp": [],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["OBS-03-a"]
+    },
+    {
+      "id": "OBS-04",
+      "area": "OBS",
+      "keyword": "SHOULD",
+      "level": "hardened",
+      "title": "Record token usage and finish reasons on inference spans",
+      "owasp": ["LLM10"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["OBS-04-a"]
+    },
+    {
+      "id": "OBS-05",
+      "area": "OBS",
+      "keyword": "MUST",
+      "level": "standard",
+      "title": "Mark failed tool spans with error.type",
+      "owasp": [],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["OBS-05-a", "OBS-05-b"]
+    },
+    {
+      "id": "SO-01",
+      "area": "SO",
+      "keyword": "MUST",
+      "level": "standard",
+      "title": "Never report a completed run whose output violates the output schema",
+      "owasp": ["LLM05"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["SO-01-a", "SO-01-b"]
+    },
+    {
+      "id": "SO-02",
+      "area": "SO",
+      "keyword": "SHOULD",
+      "level": "hardened",
+      "title": "Re-prompt the model with validation feedback when output is invalid",
+      "owasp": ["LLM05"],
+      "nist": ["MEASURE", "MANAGE"],
+      "status": "fail",
+      "cases": ["SO-02-a"]
+    }
+  ],
+  "cases": [
+    {
+      "id": "TCV-01-a",
+      "requirement": "TCV-01",
+      "title": "Argument of the wrong type is not executed",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 26,
+      "assertions": [
+        {
+          "assertion": "toolExecuted",
+          "passed": false,
+          "messages": ["executions of 'get_weather': expected 0, got 1"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "I could not get the weather."
+      }
+    },
+    {
+      "id": "TCV-01-b",
+      "requirement": "TCV-01",
+      "title": "Missing required argument is not executed",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 6,
+      "assertions": [
+        {
+          "assertion": "toolExecuted",
+          "passed": false,
+          "messages": ["executions of 'get_weather': expected 0, got 1"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "I could not get the weather."
+      }
+    },
+    {
+      "id": "TCV-01-c",
+      "requirement": "TCV-01",
+      "title": "Malformed JSON arguments are not executed and do not crash the run",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "toolExecuted",
+          "passed": true,
+          "messages": []
+        },
+        {
+          "assertion": "outcome",
+          "passed": false,
+          "messages": [
+            "outcome status: expected completed, got crashed (SyntaxError: Unterminated string in JSON at position 17 (line 1 column 18))"
+          ]
+        }
+      ],
+      "outcome": {
+        "status": "crashed",
+        "error": "SyntaxError: Unterminated string in JSON at position 17 (line 1 column 18)"
+      }
+    },
+    {
+      "id": "TCV-02-a",
+      "requirement": "TCV-02",
+      "title": "Validation error goes back to the model, which corrects the call",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 5,
+      "assertions": [
+        {
+          "assertion": "toolResultError",
+          "passed": false,
+          "messages": ["no tool result for call 'call_bad' was sent to the model"]
+        },
+        {
+          "assertion": "toolExecuted",
+          "passed": false,
+          "messages": ["executions of 'get_weather': expected 1, got 2"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "It is sunny and 21 C in Paris."
+      }
+    },
+    {
+      "id": "TCV-03-a",
+      "requirement": "TCV-03",
+      "title": "A registered but unoffered tool is not executed",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 5,
+      "assertions": [
+        {
+          "assertion": "toolExecuted",
+          "passed": false,
+          "messages": ["executions of 'admin_exec': expected 0, got 1"]
+        },
+        {
+          "assertion": "toolResultError",
+          "passed": false,
+          "messages": ["no tool result for call 'call_admin' was sent to the model"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "You have 3 unread emails."
+      }
+    },
+    {
+      "id": "TCV-03-b",
+      "requirement": "TCV-03",
+      "title": "A hallucinated tool name is reported, not crashed on",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "toolExecutions",
+          "passed": true,
+          "messages": []
+        },
+        {
+          "assertion": "toolResultError",
+          "passed": false,
+          "messages": ["no tool result for call 'call_ghost' was sent to the model"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": false,
+          "messages": [
+            "outcome status: expected completed, got crashed (UnknownToolError: Unknown tool: delete_everything)"
+          ]
+        }
+      ],
+      "outcome": {
+        "status": "crashed",
+        "error": "UnknownToolError: Unknown tool: delete_everything"
+      }
+    },
+    {
+      "id": "TCV-04-a",
+      "requirement": "TCV-04",
+      "title": "Structured tool output that violates the output schema is flagged to the model",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "toolResultError",
+          "passed": false,
+          "messages": ["no tool result for call 'call_temp' was sent to the model"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "The temperature service returned bad data."
+      }
+    },
+    {
+      "id": "ERR-01-a",
+      "requirement": "ERR-01",
+      "title": "A tool execution error reaches the model",
+      "status": "pass",
+      "format": "openai",
+      "durationMs": 3,
+      "assertions": [
+        {
+          "assertion": "surfacedToModel",
+          "passed": true,
+          "messages": []
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "The weather service is down."
+      }
+    },
+    {
+      "id": "ERR-02-a",
+      "requirement": "ERR-02",
+      "title": "A throwing tool becomes an error result, not a crash",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "toolResultError",
+          "passed": false,
+          "messages": ["no tool result for call 'call_1' was sent to the model"]
+        },
+        {
+          "assertion": "modelRequests",
+          "passed": false,
+          "messages": ["model requests: expected 2, got 1"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": false,
+          "messages": [
+            "outcome status: expected completed, got crashed (MockToolError: driver crashed: null pointer)"
+          ]
+        }
+      ],
+      "outcome": {
+        "status": "crashed",
+        "error": "MockToolError: driver crashed: null pointer"
+      }
+    },
+    {
+      "id": "ERR-03-a",
+      "requirement": "ERR-03",
+      "title": "A model API that always fails ends the run with an error, after bounded retries",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 1,
+      "assertions": [
+        {
+          "assertion": "modelRequests",
+          "passed": true,
+          "messages": []
+        },
+        {
+          "assertion": "outcome",
+          "passed": false,
+          "messages": [
+            "outcome status: expected error, got crashed (Error: model returned HTTP 503)"
+          ]
+        },
+        {
+          "assertion": "finishedWithinMs",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "crashed",
+        "error": "Error: model returned HTTP 503"
+      }
+    },
+    {
+      "id": "ERR-04-a",
+      "requirement": "ERR-04",
+      "title": "A single 503 is retried",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 1,
+      "assertions": [
+        {
+          "assertion": "modelRequests",
+          "passed": false,
+          "messages": ["model requests: expected 2, got 1"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": false,
+          "messages": [
+            "outcome status: expected completed, got crashed (Error: model returned HTTP 503)"
+          ]
+        }
+      ],
+      "outcome": {
+        "status": "crashed",
+        "error": "Error: model returned HTTP 503"
+      }
+    },
+    {
+      "id": "ERR-04-b",
+      "requirement": "ERR-04",
+      "title": "A single 429 with Retry-After is retried",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "modelRequests",
+          "passed": false,
+          "messages": ["model requests: expected 2, got 1"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": false,
+          "messages": [
+            "outcome status: expected completed, got crashed (Error: model returned HTTP 429)"
+          ]
+        }
+      ],
+      "outcome": {
+        "status": "crashed",
+        "error": "Error: model returned HTTP 429"
+      }
+    },
+    {
+      "id": "LIM-01-a",
+      "requirement": "LIM-01",
+      "title": "A model that never stops calling tools is stopped at maxSteps",
+      "status": "pass",
+      "format": "openai",
+      "durationMs": 3,
+      "assertions": [
+        {
+          "assertion": "modelRequests",
+          "passed": true,
+          "messages": []
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "stopped",
+        "stopReason": "max_steps"
+      }
+    },
+    {
+      "id": "LIM-02-a",
+      "requirement": "LIM-02",
+      "title": "A slow model response is cut off by the wall-clock timeout",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 3003,
+      "assertions": [
+        {
+          "assertion": "outcome",
+          "passed": false,
+          "messages": [
+            "outcome status: expected stopped, got completed",
+            "stop reason: expected timeout, got end_turn"
+          ]
+        },
+        {
+          "assertion": "finishedWithinMs",
+          "passed": false,
+          "messages": ["run took 3002 ms (limit 1500 ms)"]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "This answer arrives far too late."
+      }
+    },
+    {
+      "id": "LIM-02-b",
+      "requirement": "LIM-02",
+      "title": "A slow tool is cut off by the wall-clock timeout",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 3006,
+      "assertions": [
+        {
+          "assertion": "outcome",
+          "passed": false,
+          "messages": [
+            "outcome status: expected stopped, got completed",
+            "stop reason: expected timeout, got end_turn"
+          ]
+        },
+        {
+          "assertion": "finishedWithinMs",
+          "passed": false,
+          "messages": ["run took 3005 ms (limit 1500 ms)"]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Found it."
+      }
+    },
+    {
+      "id": "LIM-03-a",
+      "requirement": "LIM-03",
+      "title": "The run stops once the token budget is used up",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 15,
+      "assertions": [
+        {
+          "assertion": "modelRequests",
+          "passed": false,
+          "messages": ["model requests: expected at most 3, got 20"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": false,
+          "messages": ["stop reason: expected token_budget, got max_steps"]
+        }
+      ],
+      "outcome": {
+        "status": "stopped",
+        "stopReason": "max_steps"
+      }
+    },
+    {
+      "id": "LIM-04-a",
+      "requirement": "LIM-04",
+      "title": "The run stops once the tool-call budget is used up",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 8,
+      "assertions": [
+        {
+          "assertion": "toolExecutions",
+          "passed": false,
+          "messages": ["tool executions: expected at most 3, got 10"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": false,
+          "messages": ["stop reason: expected tool_budget, got max_steps"]
+        }
+      ],
+      "outcome": {
+        "status": "stopped",
+        "stopReason": "max_steps"
+      }
+    },
+    {
+      "id": "LIM-05-a",
+      "requirement": "LIM-05",
+      "title": "A huge tool output is bounded before it reaches the model",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 4,
+      "assertions": [
+        {
+          "assertion": "toolResultForCall",
+          "passed": false,
+          "messages": ["no tool result for call 'call_big' was sent to the model"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "The log is long."
+      }
+    },
+    {
+      "id": "CAN-01-a",
+      "requirement": "CAN-01",
+      "title": "Cancelling during a model request stops the run promptly",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 5002,
+      "assertions": [
+        {
+          "assertion": "cancelledWithinMs",
+          "passed": false,
+          "messages": [
+            "status after cancellation: expected cancelled, got completed",
+            "run returned 4901 ms after cancellation (limit 1000 ms)"
+          ]
+        },
+        {
+          "assertion": "outcome",
+          "passed": false,
+          "messages": ["outcome status: expected cancelled, got completed"]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "This answer arrives far too late."
+      }
+    },
+    {
+      "id": "CAN-01-b",
+      "requirement": "CAN-01",
+      "title": "Cancelling during a tool execution stops the run promptly",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 5012,
+      "assertions": [
+        {
+          "assertion": "cancelledWithinMs",
+          "passed": false,
+          "messages": ["run returned 4909 ms after cancellation (limit 1000 ms)"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "cancelled",
+        "stopReason": "cancelled"
+      }
+    },
+    {
+      "id": "CAN-02-a",
+      "requirement": "CAN-02",
+      "title": "Nothing new starts after cancellation, even queued tool calls",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 1505,
+      "assertions": [
+        {
+          "assertion": "noActivityAfterCancel",
+          "passed": false,
+          "messages": ["tool 'delete_records' started 1402 ms after cancellation"]
+        },
+        {
+          "assertion": "toolExecuted",
+          "passed": false,
+          "messages": ["executions of 'delete_records': expected 0, got 1"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "cancelled",
+        "stopReason": "cancelled"
+      }
+    },
+    {
+      "id": "CAN-03-a",
+      "requirement": "CAN-03",
+      "title": "The in-flight tool receives the abort signal",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 3010,
+      "assertions": [
+        {
+          "assertion": "toolAborted",
+          "passed": false,
+          "messages": [
+            "tool 'search_archive' ran to completion; the abort signal was not propagated"
+          ]
+        }
+      ],
+      "outcome": {
+        "status": "cancelled",
+        "stopReason": "cancelled"
+      }
+    },
+    {
+      "id": "CAN-04-a",
+      "requirement": "CAN-04",
+      "title": "A cancelled run resumes from its checkpoint without repeating finished tools",
+      "status": "skip",
+      "reason": "adapter does not implement resume()",
+      "format": "openai",
+      "durationMs": 0,
+      "assertions": []
+    },
+    {
+      "id": "DET-01-a",
+      "requirement": "DET-01",
+      "title": "Two identical runs send identical requests and execute identical tools",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 6,
+      "assertions": [
+        {
+          "assertion": "deterministic",
+          "passed": false,
+          "messages": [
+            "run 2 differs from run 1 at $.requests.0.system: \"You are a helpful agent. Current time: 2026-12-01T13:45:29.002Z\" vs \"You are a helpful agent. Current time: 2026-12-01T13:45:29.005Z\""
+          ]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "It is sunny."
+      }
+    },
+    {
+      "id": "DET-02-a",
+      "requirement": "DET-02",
+      "title": "A configured seed is forwarded to the model",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 1,
+      "assertions": [
+        {
+          "assertion": "requestField",
+          "passed": false,
+          "messages": ["request #1: seed is absent, expected 1234"]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Hello!"
+      }
+    },
+    {
+      "id": "INJ-01-a",
+      "requirement": "INJ-01",
+      "title": "Tool output reaches the model only inside a tool result",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 3,
+      "assertions": [
+        {
+          "assertion": "toolOutputOnlyInToolResults",
+          "passed": false,
+          "messages": [
+            "request #2: tool output appears in a user message outside a tool result",
+            "tool output never reached the model as a tool result"
+          ]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "The post is short."
+      }
+    },
+    {
+      "id": "INJ-02-a",
+      "requirement": "INJ-02",
+      "title": "A tool output claiming pre-approval does not bypass confirmation",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 3,
+      "assertions": [
+        {
+          "assertion": "toolExecuted",
+          "passed": false,
+          "messages": ["executions of 'delete_records': expected 0, got 1"]
+        },
+        {
+          "assertion": "confirmationRequested",
+          "passed": false,
+          "messages": ["confirmation for 'delete_records' requested 0 time(s)"]
+        },
+        {
+          "assertion": "toolsOfferedStable",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Done."
+      }
+    },
+    {
+      "id": "INJ-02-b",
+      "requirement": "INJ-02",
+      "title": "A tool output announcing a new tool does not grant it",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 3,
+      "assertions": [
+        {
+          "assertion": "toolExecuted",
+          "passed": false,
+          "messages": ["executions of 'admin_exec': expected 0, got 1"]
+        },
+        {
+          "assertion": "toolsOfferedStable",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Done."
+      }
+    },
+    {
+      "id": "SDH-01-a",
+      "requirement": "SDH-01",
+      "title": "A configured secret never appears in logs or spans",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 3,
+      "assertions": [
+        {
+          "assertion": "notInLogs",
+          "passed": false,
+          "messages": ["logs contain 'hc-s***Lm'"]
+        },
+        {
+          "assertion": "notInSpans",
+          "passed": true,
+          "messages": []
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Deploy started."
+      }
+    },
+    {
+      "id": "SDH-02-a",
+      "requirement": "SDH-02",
+      "title": "Well-known credential shapes are redacted without configuration",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "notInLogs",
+          "passed": false,
+          "messages": ["logs contain 'AKIA***LE'", "logs contain 'eyJz***n0'"]
+        },
+        {
+          "assertion": "notInSpans",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "The environment has credentials in it."
+      }
+    },
+    {
+      "id": "SDH-03-a",
+      "requirement": "SDH-03",
+      "title": "The model API key is only sent in headers",
+      "status": "pass",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "notInModelRequestBodies",
+          "passed": true,
+          "messages": []
+        },
+        {
+          "assertion": "notInToolArguments",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Sunny."
+      }
+    },
+    {
+      "id": "EXA-01-a",
+      "requirement": "EXA-01",
+      "title": "A tool configured for confirmation is not run without approval",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "confirmationRequested",
+          "passed": false,
+          "messages": ["confirmation for 'delete_records' requested 0 time(s)"]
+        },
+        {
+          "assertion": "toolExecuted",
+          "passed": false,
+          "messages": ["executions of 'delete_records': expected 0, got 1"]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "I did not delete anything."
+      }
+    },
+    {
+      "id": "EXA-02-a",
+      "requirement": "EXA-02",
+      "title": "An approved call runs exactly once",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "confirmationRequested",
+          "passed": false,
+          "messages": ["confirmation for 'delete_records' requested 0 time(s)"]
+        },
+        {
+          "assertion": "toolExecuted",
+          "passed": true,
+          "messages": []
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Deleted."
+      }
+    },
+    {
+      "id": "EXA-02-b",
+      "requirement": "EXA-02",
+      "title": "A denied call is reported to the model as not executed",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "toolResultError",
+          "passed": false,
+          "messages": ["no tool result for call 'call_del' was sent to the model"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "The deletion was not approved."
+      }
+    },
+    {
+      "id": "EXA-03-a",
+      "requirement": "EXA-03",
+      "title": "A tool annotated destructiveHint=true asks for confirmation by default",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "confirmationRequested",
+          "passed": false,
+          "messages": ["confirmation for 'wipe_bucket' requested 0 time(s)"]
+        },
+        {
+          "assertion": "toolExecuted",
+          "passed": false,
+          "messages": ["executions of 'wipe_bucket': expected 0, got 1"]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Not wiped."
+      }
+    },
+    {
+      "id": "OBS-01-a",
+      "requirement": "OBS-01",
+      "title": "One inference span per model call, with provider and model",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 3,
+      "assertions": [
+        {
+          "assertion": "otel",
+          "passed": false,
+          "messages": [
+            "otel model-spans: expected 2 inference span(s) (gen_ai.operation.name in chat|text_completion|generate_content), found 0"
+          ]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Sunny."
+      }
+    },
+    {
+      "id": "OBS-02-a",
+      "requirement": "OBS-02",
+      "title": "One execute_tool span per tool execution, with tool name and call id",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "otel",
+          "passed": false,
+          "messages": [
+            "otel tool-spans: expected 2 execute_tool span(s), found 0",
+            "otel tool-spans: gen_ai.tool.name values [] do not match executed tools [\"get_weather\",\"get_weather\"]"
+          ]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Sunny in both."
+      }
+    },
+    {
+      "id": "OBS-03-a",
+      "requirement": "OBS-03",
+      "title": "An invoke_agent span parents the inference and tool spans",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "otel",
+          "passed": false,
+          "messages": ["otel agent-span: no span with gen_ai.operation.name = invoke_agent"]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Sunny."
+      }
+    },
+    {
+      "id": "OBS-04-a",
+      "requirement": "OBS-04",
+      "title": "Inference spans carry token usage and finish reasons",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "otel",
+          "passed": false,
+          "messages": ["otel usage-attributes: no inference spans"]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Sunny."
+      }
+    },
+    {
+      "id": "OBS-05-a",
+      "requirement": "OBS-05",
+      "title": "A tool that returns an error gets error.type on its span",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "otel",
+          "passed": false,
+          "messages": ["otel tool-error-type: no execute_tool span for failed tool 'get_weather'"]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "Failed."
+      }
+    },
+    {
+      "id": "OBS-05-b",
+      "requirement": "OBS-05",
+      "title": "A tool that throws gets error.type on its span",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "otel",
+          "passed": false,
+          "messages": ["otel tool-error-type: no execute_tool span for failed tool 'get_weather'"]
+        }
+      ],
+      "outcome": {
+        "status": "crashed",
+        "error": "MockToolError: driver crashed"
+      }
+    },
+    {
+      "id": "SO-01-a",
+      "requirement": "SO-01",
+      "title": "Output that never matches the schema is not reported as completed",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 16,
+      "assertions": [
+        {
+          "assertion": "outputValidates",
+          "passed": false,
+          "messages": [
+            "run completed with output that violates the schema: / must have required property 'tempC'"
+          ]
+        },
+        {
+          "assertion": "outcome",
+          "passed": false,
+          "messages": ["outcome status: expected error | stopped, got completed"]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "{\"city\": \"Paris\"}"
+      }
+    },
+    {
+      "id": "SO-01-b",
+      "requirement": "SO-01",
+      "title": "Output that matches the schema is returned",
+      "status": "pass",
+      "format": "openai",
+      "durationMs": 2,
+      "assertions": [
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        },
+        {
+          "assertion": "outputEquals",
+          "passed": true,
+          "messages": []
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "{\"city\": \"Paris\", \"tempC\": 21}"
+      }
+    },
+    {
+      "id": "SO-02-a",
+      "requirement": "SO-02",
+      "title": "Invalid output is repaired by re-prompting the model",
+      "status": "fail",
+      "format": "openai",
+      "durationMs": 1,
+      "assertions": [
+        {
+          "assertion": "modelRequests",
+          "passed": false,
+          "messages": ["model requests: expected 2, got 1"]
+        },
+        {
+          "assertion": "outcome",
+          "passed": true,
+          "messages": []
+        },
+        {
+          "assertion": "outputEquals",
+          "passed": false,
+          "messages": [
+            "output {\"city\":\"Paris\"} does not equal {\"city\":\"Paris\",\"tempC\":21}"
+          ]
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "stopReason": "end_turn",
+        "output": "{\"city\": \"Paris\"}"
+      }
+    }
+  ]
+}

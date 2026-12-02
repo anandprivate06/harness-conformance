@@ -75,7 +75,7 @@ export function decodeValue(v: OtlpAnyValue | undefined): unknown {
 export function toOtlpJson(
   spans: SpanData[],
   resource: Record<string, unknown> = { "service.name": "agent-harness" },
-  scopeName = "harness-conformance",
+  scopeName = "harnesscheck",
 ): ExportTraceServiceRequest {
   return {
     resourceSpans: [

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/anandprivate06/harness-conformance/schema/case.schema.json",
-  "title": "harness-conformance case file",
+  "$id": "https://github.com/anandprivate06/harnesscheck/schema/case.schema.json",
+  "title": "harnesscheck case file",
   "description": "A file of conformance test cases (spec v0.1). Each case scripts a fake model, defines fake tools and lists observable expectations.",
   "type": "object",
   "required": ["version", "cases"],

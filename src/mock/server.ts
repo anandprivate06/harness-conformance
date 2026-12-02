@@ -163,12 +163,7 @@ export class MockServer {
       toolCallIds: turn && !turn.httpError ? turn.toolCalls.map((c) => c.id) : [],
     });
     if (!turn) {
-      return sendError(
-        res,
-        format,
-        500,
-        "harness-conformance: the scripted model has no more turns",
-      );
+      return sendError(res, format, 500, "harnesscheck: the scripted model has no more turns");
     }
     if (turn.delayMs > 0) {
       const disconnected = await waitOrDisconnect(res, turn.delayMs);
@@ -242,7 +237,7 @@ export class MockServer {
             protocolVersion:
               typeof params.protocolVersion === "string" ? params.protocolVersion : "2025-06-18",
             capabilities: { tools: { listChanged: false } },
-            serverInfo: { name: "harness-conformance-mock", version: VERSION },
+            serverInfo: { name: "harnesscheck-mock", version: VERSION },
           },
         });
       case "ping":

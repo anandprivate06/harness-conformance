@@ -84,7 +84,7 @@ describe("resolveAdapter", () => {
 
 describe("CLI", () => {
   it("prints help and version", async () => {
-    expect((await cli(["--help"])).stdout).toMatch(/harness-conformance run --adapter/);
+    expect((await cli(["--help"])).stdout).toMatch(/harnesscheck run --adapter/);
     expect((await cli(["--version"])).stdout.trim()).toBe("0.1.0");
   });
 

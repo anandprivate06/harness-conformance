@@ -61,7 +61,7 @@ export function xmlEscape(s: string): string {
 export function toJUnit(report: SuiteReport): string {
   const s = report.summary;
   const secs = (ms: number) => (ms / 1000).toFixed(3);
-  const name = `harness-conformance (${report.adapter.name})`;
+  const name = `harnesscheck (${report.adapter.name})`;
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     `<testsuites name="${xmlEscape(name)}" tests="${s.total}" failures="${s.fail}" errors="0" skipped="${s.skip + s.na}" time="${secs(report.durationMs)}">`,
@@ -112,7 +112,7 @@ export function toMarkdown(report: SuiteReport): string {
   const out: string[] = [];
   out.push(`# Harness conformance report: ${report.adapter.name}`, "");
   out.push(
-    `Spec v${report.specVersion} · harness-conformance ${report.tool.version} · ${report.startedAt} · ${(report.durationMs / 1000).toFixed(1)} s`,
+    `Spec v${report.specVersion} · harnesscheck ${report.tool.version} · ${report.startedAt} · ${(report.durationMs / 1000).toFixed(1)} s`,
     "",
   );
   const level = report.achievedLevel ? `**${LEVEL_LABEL[report.achievedLevel]}**` : "**none**";

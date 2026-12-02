@@ -31,7 +31,7 @@ body:
     id: versions
     attributes:
       label: Versions
-      placeholder: harness-conformance 0.1.0, Node 22.x, OS
+      placeholder: harnesscheck 0.1.0, Node 22.x, OS
     validations:
       required: true
   - type: textarea
