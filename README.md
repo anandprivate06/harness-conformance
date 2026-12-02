@@ -33,8 +33,7 @@ case asks is what your harness does next.
 npm install --save-dev harness-conformance   # Node >= 20
 ```
 
-The npm name `harness-conformance` is `[to verify before publishing]`. Until then, clone the
-repository and run `npm ci && npm run build`.
+Not on npm yet. Until the first release, clone the repository and run `npm ci && npm run build`.
 
 ## 60-second quickstart
 
