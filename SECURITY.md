@@ -9,7 +9,7 @@
 ## Reporting a vulnerability
 
 Please do not open a public issue. Use GitHub's private vulnerability reporting ("Report a
-vulnerability" on the Security tab) for this repository. Contact address: `[TBD]`. We aim to
+vulnerability" on the Security tab) for this repository. Contact address: hello@vexlari.tech. We aim to
 acknowledge reports within 7 days.
 
 ## Scope
